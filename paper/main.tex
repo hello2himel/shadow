@@ -1,0 +1,315 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[margin=1.1in,includefoot]{geometry}
+\usepackage{caption,enumitem}
+\usepackage[hidelinks,pdfauthor={Himel Das}]{hyperref}
+\usepackage{orcidlink}
+\captionsetup{hypcap=false,font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\LCDM}{\ensuremath{\Lambda\mathrm{CDM}}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Fap}{F_{\rm AP}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\hypersetup{pdftitle={Dimension bounds and distance tests for rotating orthogonal projections in cosmology}}
+\title{Dimension bounds and distance tests for rotating orthogonal projections in cosmology}
+\author{Himel Das\,\orcidlink{0009-0003-7698-1255}}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study rigid rotations whose fixed orthogonal projections expand from a point with exact common scaling of labeled distances. For a constant skew generator in phase, parent affine dimension $r$ and first visible order $m$, the sharp bound is $D\geq r+3m$. For a prescribed two-frequency matrix trajectory with a stationary component, we attain the classical McMillan degree of 15 with orthonormal frames and a real skew generator. This minimum applies to the full matrix, not to distances alone. Assuming uniform phase speed in proper time and flat FLRW light propagation, we derive a radial distance-ratio ceiling for all pure sine powers. A retrospective test of 15 DESI DR2 bin pairs gives a Bonferroni-adjusted $p=4.04\times10^{-4}$ under independent Gaussian bin errors. A two-frequency fit to DESI DR2 and compressed Pantheon+ distances gives $\chi^2=31.81$ for 21 nominal degrees of freedom, compared with 31.50 for 22 in flat $\Lambda$CDM. At $z=2.8$, the predicted $D_H/r_d$ exceeds the flat $\Lambda$CDM fit by 3.69\% for two frequencies and 1.14\% for five harmonics. Bounded angular speed implies a divergent sound horizon for acoustic propagation from the origin with speed bounded away from zero. An illustrative change of clock alters the high-redshift forecasts.
+\end{abstract}
+
+\section{The projection constraint}
+Can a fixed orthogonal projection of a rigidly rotating population generate an isotropic expansion from zero extent? Rao \cite{rao} proposed apparent expansion from a rotating tesseract. For a fixed shadow, a four-dimensional parent span already requires seven ambient dimensions to project to a point in three dimensions. The distinction from a changing section is essential. We hold the material labels and projection plane fixed throughout. This also distinguishes the construction from moving branes, hyperconical maps and spacetime embeddings \cite{mirage,monjo,sburlan}.
+
+We bound the ambient dimension first from the onset order and then, for prescribed matrix trajectories, by applying classical realization theory. The observational tests condition on a rotation spectrum, a proper-time clock and a light propagation law. None of these is determined by common distance scaling.
+
+\subsection{Hidden directions and delayed onset}
+Let $S\subset\R^D$ be the parent population. Its shape need not be smooth or connected. Fix $o\in S$, let $V=\operatorname{span}(S-o)$ and put $r=\dim V$. Let the columns of $E\in\R^{D\times3}$ form an orthonormal basis of the visible plane. Write
+\begin{equation}
+Y_t(x)=E\T R(t)x,\qquad B_t=E\T R(t)|_V,\qquad R(t)\in SO(D).
+\end{equation}
+
+Here $t$ denotes phase until a clock is specified. Absorb the initial orientation into $S$ so $R(0)=I$. A point image requires $B_0=0$, hence $V\subseteq\ker E\T$ and $D\ge r+3$.
+At a reference time $t_*$ assume $\operatorname{rank}B_*=3$. On an interval from zero, impose
+\begin{equation}
+ \|Y_t(x)-Y_t(y)\|=a(t)\|Y_*(x)-Y_*(y)\|\quad (x,y\in S),\qquad a(t)\ge0.
+ \label{eq:scale}
+\end{equation}
+
+This is stronger than statistical isotropy. Polarization on $S-o$ and linearity give $B_t\T B_t=a^2 B_*\T B_*$. Consequently $W=\ker B_*$ has dimension $r-3$ and stays invisible throughout the interval.
+\begin{theorem}[Point origin with delayed first motion]\label{thm:bound}
+Suppose $\operatorname{rank} B_*=3$, $B_0=0$, $R(t)=\exp(tG)$ with fixed $G\T=-G$, and \eqref{eq:scale} holds with a nontrivial image. Let $m$ be the first positive integer for which $E\T G^m|_V\ne0$. Then
+\begin{equation}
+ \boxed{D\ge r+3m},\qquad a(t)\sim c_m t^m\quad(t\downarrow0),\quad c_m>0.
+ \label{eq:sharp}
+\end{equation}
+Every $r\ge3$ and $m\ge1$ admits equality.
+\end{theorem}
+\begin{proof}
+Analyticity ensures a finite $m$ and gives $E\T G^j W=0$ for every $j\ge0$. Take a matrix $U$ whose three columns span a complement of $W$ in $V$. Then $B_*U$ is invertible. With $T=E\T G^mU/m!$, the first nonzero Gram coefficient is $T\T T$. Taking traces in \eqref{eq:scale} fixes the leading scalar, positive since $T\ne0$. Hence $T\T T$ is a positive multiple of $(B_*U)\T(B_*U)$. This proves the claimed asymptotic and invertibility of $T$.
+
+The columns of $U,GU,\ldots,G^mU$ are independent modulo $W$. In a relation $\sum_{j=0}^{m}G^jUv_j\in W$, take the largest $j$ with $v_j\ne0$. Applying $E\T G^{m-j}$ kills the lower terms and the right side, leaving $m!Tv_j=0$, a contradiction. Counting dimensions gives $3(m+1)+(r-3)$.
+
+For equality use the degree-$m$ symmetric tensor power of a planar rotation. Its real dimension is $m+1$. The overlap of the rotated pure hidden tensor with the pure visible tensor is $\sin^m(\omega t)$. Take three orthogonal copies and append $r-3$ stationary invisible axes. Choose labels spanning the three starting vectors and those extra axes. At $\omega t_*=\pi/2$ the image has rank three and all distances scale by $|\sin(\omega t)|^m$.
+\end{proof}
+\textbf{What happens at equality?}
+Let $\mathcal N$ be the set of all ambient vectors $v$ satisfying $E\T G^jv=0$ for every $j\ge0$. It contains $W$. The same independence argument works modulo $\mathcal N$, so $\dim\mathcal N\le D-3(m+1)$. At equality in \eqref{eq:sharp} this forces $\mathcal N=W$. Thus $W$ is $G$-invariant, and skew symmetry makes $W^\perp$ invariant as well. All visible motion takes place in this $3(m+1)$-dimensional space. In particular, at the linear minimum $D=r+3$, discarding permanently invisible axes leaves a six-dimensional problem with a three-dimensional parent span.
+
+\textbf{Other visible dimensions.}
+With $k$ visible axes and reference rank $k$, replace $U$ by $k$ columns. The proof counts $k(m+1)$ independent vectors modulo $r-k$ hidden directions, giving the sharp bound $D\ge r+km$. Taking $k$ copies of the same tensor construction attains it.
+
+On the observable quotient $\R^D/\mathcal N$ \cite[Sec.~3.3]{trentelman}, the system induced by $(G,U,E\T)$ has vector relative degree $(m+1,m+1,m+1)$. The sum bound \cite[Lemma~3.1]{mueller} gives $D-\dim\mathcal N\ge3(m+1)$, with $\dim\mathcal N\ge r-3$. The symmetric-power construction uses the same endpoint amplitude as the chain in \cite[Eqs. (13)--(15)]{chain}, up to phase and time units.
+
+\subsection{Rigidity at the linear minimum}
+Take $D=6$, $r=3$ and let $U$ now be an orthonormal basis of the initially hidden plane. Set $A(t)=E\T e^{tG}U$. Require $A\T A=s(t)^2I_3$ with $s(t)\ge0$. This compares the projected scale with the ambient Euclidean lengths of the labels. Equation~\eqref{eq:scale} alone could use a distorted reference image. Equal singular values are the classical isoclinic condition \cite{wong,wolf,kribs}.
+
+\begin{theorem}[Minimum-dimensional scale]\label{thm:sine}
+Under these assumptions, either the image stays at a point or $s(t)=|\sin(\omega t)|$ for some $\omega>0$.
+\end{theorem}
+\begin{proof}
+In the visible and hidden bases write $G=\left(\begin{smallmatrix} P&C\\-C\T&Q\end{smallmatrix}\right)$, where $P,Q$ are skew. The leading Gram coefficient gives $C\T C=\omega^2 I$. If $\omega=0$ the blocks decouple. Otherwise an orthogonal basis change makes $C=\omega I$. Multiplication of the exponential series gives
+\begin{equation}
+ \frac{A\T A}{\omega^2}=t^2I+t^4\left(\frac{(P-Q)^2}{12}-\frac{\omega^2}{3}I\right)+O(t^5).
+\end{equation}
+Hence $(P-Q)^2$ is scalar. A real skew matrix of odd order is singular, so this scalar vanishes. Since $-(P-Q)^2=(P-Q)\T(P-Q)$, one has $P=Q$. The common internal rotation commutes with the mixing, giving $A(t)=\sin(\omega t)e^{tP}$.
+\end{proof}
+
+\section{Fixed-frame realization and McMillan degree}
+Let $E,U\in\R^{D\times3}$ be fixed orthonormal frames and $G\T=-G$ constant in phase $u$. Prescribe the matrix trajectory
+\[
+ B(u)=E\T\exp(uG)U=\sum_{\nu\in F} C_\nu e^{i\nu u}
+\]
+on an open interval, with $F$ finite, the frequencies distinct and real, and $C_\nu\ne0$. Analytic continuation gives the transfer matrix
+\[
+ \widehat B(s)=E\T(sI-G)^{-1}U=\sum_{\nu\in F}\frac{C_\nu}{s-i\nu},\qquad \Re s>0.
+\]
+The simple-pole McMillan-degree formula in Gilbert realization theory \cite{gilbert,mit} yields the following necessary condition. Attainment with orthonormal frames and skew dynamics requires a separate construction.
+\begin{lemma}[Simple-pole rank bound]\label{spectral}
+The ambient dimension satisfies $D\ge\sum_{\nu\in F}\operatorname{rank}_{\mathbb C} C_\nu$.
+\end{lemma}
+\begin{proof}
+Complexify the ambient space and let $P_\nu$ be the orthogonal projector onto the $i\nu$ eigenspace of $G$, zero for an absent eigenvalue. By the spectral theorem and linear independence of distinct exponentials on the interval, $C_\nu=E\T P_\nu U$. Summing the rank inequalities over mutually orthogonal eigenspaces gives the claim.
+\end{proof}
+
+\subsection{A sharp two-frequency realization}
+Write $u$ for a common rotation phase, $p$ for its value today and $b$ for a positive weight. Our proposed scale on the expanding branch is
+\begin{equation}
+ \boxed{a(u)=\frac{f(u)}{f(p)},\qquad f(u)=\sin u-b\left(1-\cos u+\tfrac12\sin 2u\right).}
+ \label{scale}
+\end{equation}
+In one five-dimensional block take the unnormalized visible and material vectors
+\[
+ e=(1,0,1,0,1)^{\mathsf T},\qquad h=(b,1,0,-b/2,-b)^{\mathsf T}.
+\]
+Let $L(u)=\left(\begin{smallmatrix}\cos u&\sin u\\-\sin u&\cos u\end{smallmatrix}\right)$ and $R(u)=\operatorname{diag}(L(u),L(2u),1)$. Direct multiplication gives
+\[
+ e\T h=0,\qquad e\T R(u)h=b\cos u+\sin u-\tfrac b2\sin 2u-b=f(u).
+\]
+Normalize the vectors and take three mutually orthogonal copies. A material label $x=(x_1,x_2,x_3)$ represents the point $\sum_i x_i\hat h_i$. Its projection onto the three fixed $\hat e_i$ has coordinates $f(u)x/(\|e\|\|h\|)$. Normalizing separations to today gives Eq.~\eqref{scale}. The rotation preserves every ambient distance. The fixed direction in each block is an axis of the rotation.
+
+\begin{corollary}\label{minimal}
+For $b>0$, among fixed orthonormal frames and constant real skew generators in phase, the minimum dimension realizing $B(u)=f(u)I_3/(\|e\|\|h\|)$ on any open interval is 15.
+\end{corollary}
+\begin{proof}
+The coefficients of $f$ at $0,1,2$ are $-b,(b-i)/2,ib/4$, with the negative frequencies given by conjugation. All five matrix coefficients have rank three. Lemma~\ref{spectral} gives the lower bound and the three blocks attain it. Appendix~\ref{hankel} gives an independent derivative proof.
+\end{proof}
+The first-order onset for $0<b<1$ alone requires only six dimensions when $r=3$. The stronger result depends on fixing the matrix. A time-dependent orthogonal factor on the left preserves distances and can change the Fourier support. Distance data therefore do not identify $D=15$.
+
+Writing $g=f'$ and $x=\sin u$ gives, for $0\le u<\pi/2$,
+\[
+ g(u)=\cos u\left[1-b(1+2x)\sqrt{\frac{1-x}{1+x}}\right].
+\]
+The factor multiplying $b$ inside the brackets is largest at $x=(\sqrt{3}-1)/2$. Its maximum is below 1.181. Thus $0\le b\le0.84$ guarantees $g>0$ up to the first maximum, where $g(\pi/2)=0$ and $f''(\pi/2)=-1$. In particular the fitted branch has no hidden intermediate collapse.
+
+\section{Restrictions on the expansion history}
+The projection prescribes spatial separations. It supplies neither a proper-time clock nor a redshift law. Indeed, any bounded nonnegative history normalized to unity today can be encoded by three paired rotations through $\arcsin(a/M)$ with $M>\sup a$. We therefore impose $\dot u=\omega$ over the observed epoch, stable local standards and spatially flat FLRW optics \cite{wetterich,hogg}. Write $y=1+z$, $E(z)=H(z)/H_0$, $I=H_0D_M/c$ and $A=c/(H_0r_d)$. On a branch with $f(p)>0$ and $g=f'>0$ for $0<u\le p$, solve $f(u_e)=f(p)/y$. Then
+\begin{equation}
+ \omega=H_0\frac{f(p)}{g(p)},\qquad E(z)=y\frac{g(u_e)}{g(p)},\qquad
+ I(z)=g(p)\int_{u_e}^{p}\frac{\dd u}{f(u)}.
+ \label{dist}
+\end{equation}
+
+\subsection{A common exclusion test for sine powers}
+For $a=M\sin^m u$ on the first increasing branch, $M>1$, $m\ge1$ integral and $q=-a\ddot a/\dot a^2$,
+\begin{equation}
+ E^2=1+A_m(y^{2/m}-1),\quad A_m=(1-M^{-2/m})^{-1}>1,\quad
+ q_0=A_m/m-1.\label{eq:rate}
+\end{equation}
+For baryon acoustic oscillations (BAO), denote the radial distance in units of the common ruler by $Y=D_H/r_d=c/(H r_d)$. For $z_b>z_a>0$,
+\begin{equation}
+ \frac{Y_a}{Y_b}=\frac{E(z_b)}{E(z_a)}
+ <\sqrt{\frac{y_b^{2/m}-1}{y_a^{2/m}-1}}
+ \le \sqrt{\frac{y_b^2-1}{y_a^2-1}}.
+ \label{eq:rad}
+\end{equation}
+The first inequality follows by removing the additive unity in Eq.~\eqref{eq:rate}. The ratio $(y_b^\alpha-1)/(y_a^\alpha-1)$ increases with $\alpha>0$, since $x/(1-e^{-\alpha x})$ increases with $x>0$. For $m\ge2$ the ceiling tightens to $\sqrt{z_b/z_a}$.
+
+We test all 15 pairs of the six anisotropic DESI DR2 bins \cite[Table IV]{desi}. For $z_i<z_j$, write $\widehat Y_i$ for the measured value with marginal error $\sigma_i$ and define
+\begin{equation}
+ B_{ij}=\sqrt{\frac{y_j^2-1}{y_i^2-1}},\qquad
+ T_{ij}=\frac{\widehat Y_i-B_{ij}\widehat Y_j}
+ {\sqrt{\sigma_i^2+B_{ij}^2\sigma_j^2}}.
+\end{equation}
+Under Eq.~\eqref{eq:rad} and independent Gaussian bin errors of fixed variance, each $T_{ij}$ has unit variance and nonpositive mean. The maximum is 4.038 at $(1.321,2.330)$. The one-sided Bonferroni-adjusted value is $\min\{1,15[1-\Phi(\max T_{ij})]\}=4.04\times10^{-4}$ for standard normal CDF $\Phi$. This retrospective correction allows dependent contrasts and covers only the 15 pairs, excluding selection across probes or model families.
+
+Both contrasts above 3.9 involve the Ly$\alpha$ bin at $z=2.330$. Omitting it leaves a maximum of 0.435 across the ten remaining pairs.
+
+\subsection{The acoustic obstruction}
+For this result $t$ in the projection map denotes proper time and $R$ may have variable speed.
+\begin{corollary}[Bounded speed and the sound horizon]
+Assume Eq.~\eqref{eq:scale}, $B_0=0$ and $\operatorname{rank} B_*=3$. Let $0<a(t)$ immediately after a point origin and suppose $\|\dot R(t)\|\le K_0$ there in proper time, with $R$ continuous at zero. If an acoustic mode propagates from zero with $c_s(t)\ge c_*>0$, its comoving sound horizon at any later drag time $t_d$ diverges.
+\end{corollary}
+\begin{proof}
+Choose a difference $v$ with $B_*v\ne0$. Since $B_0v=0$, Eq.~\eqref{eq:scale} implies $a(t)\le K_0t\|v\|/\|B_*v\|$. Thus $r_d=\int_0^{t_d}c_s(t)\,\dd t/a(t)$ dominates a positive multiple of $\int_0^\epsilon \dd t/t$.
+\end{proof}
+
+\section{Joint distance tests}
+The shared coefficient in Eq.~\eqref{scale} was chosen after fitting $f(u)=\sin u-b_1\sin(2u)/2-b_2(1-\cos u)$ to DESI and the inverse rates of Ref.~\cite{riess18}. We found $(b_1,b_2)=(0.6472,0.6397)$. The frequency content and coefficient restriction are exploratory.
+For DESI DR2 Table IV \cite{desi} we use $D_V/r_d=A[zI^2/E]^{1/3}$ for the bright galaxy sample and $(D_M,D_H)/r_d=A(I,1/E)$ for six other bins. We keep each published within-bin correlation, use independent redshift blocks and retain the combined LRG3+ELG1 row. We exclude duplicate summaries of these distances.
+
+We pair those 13 values with one supernova compression at a time. For the six Pantheon and MCT inverse rates of Riess et al.\ \cite{riess18} we use their correlation matrix. For each of four compilations in Wang \& Wang \cite{wang} we use 11 non-flux-averaged distance knots with the full tabulated covariance. With $v=z/(1+z)$ their predicted natural logarithm is
+\[
+ \ln r_p(z)=\ln[I(z)/z]+(0.223+0.186v+0.245v^2)\ln(1+z).
+\]
+The compression has already removed the absolute magnitude. We sum the two Gaussian quadratic forms, treating BAO and supernovae as independent. We refit flat \LCDM{} using $E^2=1+\Omega_m(y^3-1)+9.15\times10^{-5}(y^4-1)$ with $\Omega_m,A$ free. The rotation fit varies $p,b,A$. Rows overlap in data and must not be summed.
+
+\begin{table}[tbp]
+\centering
+\caption{Each row includes DESI DR2. The next three columns give the rotation fit. The last two show total $\chi^2$ and nominal degrees of freedom.}
+\begin{tabular}{lrrrrr}\toprule
+Supernova sample & $p$ (rad)& $b$ & $A$ & Rotation & Flat \LCDM\\\midrule
+Pantheon+MCT (2017) & .7948 & .6442 & 29.76 & 20.11/16 & 16.08/17\\
+Pantheon & .7950 & .6437 & 29.78 & 21.37/21 & 17.53/22\\
+Pantheon+ & .8014 & .6357 & 30.06 & 31.81/21 & 31.50/22\\
+DES-Dovekie & .8059 & .6334 & 30.12 & 19.71/21 & 23.12/22\\
+Union3 & .8170 & .6238 & 30.43 & 28.93/21 & 32.40/22\\\bottomrule
+\end{tabular}
+\end{table}
+For DESI plus Pantheon+, the rotation contributions are 13.20 and 18.61. The fitted reference has $\Omega_m=0.3035$, $A=29.67$. Nominal upper-tail probabilities are 0.061 and 0.086 respectively. These are marginal fits. Counting the extra parameter gives $\Delta\mathrm{AIC}=+2.31$ for rotation in this comparison. The ranking changes with the supernova sample. No statistic here corrects for the exploratory search.
+
+\textbf{Keeping the parameters fixed.} We also froze the first row's parameters and evaluated the other supernova samples without refitting. The supernova-only $\chi^2$ values in table order are 7.63, 19.79, 9.08 and 20.00 on 11 knots each. The same rotation transfers unevenly across samples, with the most tension in Pantheon+ and Union3. Overlap between the compilations prevents treating this as blinded validation.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.97\linewidth]{residuals.pdf}
+\caption{Prediction minus observation in units of the marginal error. Shading marks one standard deviation. Left, $V$ is the isotropic distance at 0.295. The $(M,H)$ pairs have redshifts 0.510, 0.706, 0.934, 1.321, 1.484 and 2.330. Right, the Pantheon+ compression includes a conspicuous discrepancy at redshift one. Fits use the correlations omitted from this display.}
+\end{figure}
+
+\subsection{Sensitivity to the rotation spectrum}
+For DESI DR2 plus Pantheon+, the separate-weight fit gives $p=0.81053$, $(b_1,b_2)=(0.63518,0.63845)$ and $A=30.0763$. We also fit $f(u)=\sum_{j=1}^5 c_j\sin(ju)/j$, $c_1=1$. Each signed term is realized by an orthogonal rotation block with visible and material weights proportional to $\sqrt{|c_j|/j}$ and relative sign $\operatorname{sgn}c_j$. The common normalization cancels in $a$. The five-sine fit gives $p=1.88794$, $A=30.3487$ and $(c_2,c_3,c_4,c_5)=(-0.70668,0.52950,-0.21329,0.09611)$.
+
+\begin{table}[tbp]\centering
+\caption{Uniform-speed extrapolations at $z=2.8$ for DESI plus Pantheon+. The count $k$ includes $A$. Errors use local fit covariance at fixed $H_0=67.66$ km/s/Mpc. Shifts are in cm/s per decade.}\label{comp}
+\small\begin{tabular}{lrrrrr}\toprule
+Model & $k$ & $\chi^2$ & $\chi^2+2k$ & $D_H/r_d$ & $\Delta v$\\\midrule
+Flat \LCDM &2&31.50&35.50&$7.118\pm0.047$&$-2.01\pm0.27$\\
+Shared weight &3&31.81&37.81&$7.381\pm0.056$&$-1.49\pm0.21$\\
+Separate weights &4&31.77&39.77&$7.369\pm0.086$&$-1.54\pm0.33$\\
+Five sines &6&20.28&32.28&$7.199\pm0.098$&$-2.27\pm0.43$\\\bottomrule
+\end{tabular}
+\end{table}
+The radial excess over flat \LCDM{} falls from 3.69\% to 1.14\% and the drift residual reverses sign (Table~\ref{comp}). The five-sine radial gap, 0.081, is smaller than its own local error. The fits share data, so their errors cannot be combined as independent. The nominal AIC omits selection over spectra. The accuracy of the supernova compression for rapidly varying histories remains untested.
+
+\section{Dependence on the early clock}
+For the shared-weight Pantheon+ fit, extending uniform speed to $z_*=1089.92$ gives $D_M(z_*)/r_d=169.83$. Even granting a finite ruler, the standard ordering $r_*\le r_d$ and Planck benchmark $\theta_*=0.010411$ \cite{planck} require $D_M(z_*)/r_d\le1/\theta_*\simeq96.05$.
+
+On the expanding branch $0<a\le1$, retain the path and rescale both phase speeds by the same positive factor $S$, with $K>0$, $y_c>1$, $y=1/a$ and $[v]_+=\max(v,0)$.
+\begin{equation}
+ \frac{\dd u}{\dd t}=\omega S(y),\qquad
+ S^2(y)=1+K[y-y_c]_+\left(1+\frac{y}{y_{\rm eq}}\right).
+ \label{early}
+\end{equation}
+
+This replaces $E$ by $E_{\rm early}(z)=S(1+z)E(z)$ in $I_{\rm early}(z)=\int_0^z\dd v/E_{\rm early}(v)$. The phase speed diverges as $1/a$ near zero, giving $a\propto\sqrt t$ and a finite acoustic horizon. Its derivative jumps at $z_c=y_c-1$. The prescription lacks a dynamical derivation.
+
+For illustration set $y_{\rm eq}=3403$, $z_d=1059.94$, and take $z_*,\theta_*$ as above. These values borrow the Planck reference cosmology \cite{planck}. Use the tightly coupled sound-speed form \cite{eisenstein} with illustrative baryon loading $680a$. For $a_i=1/(1+z_i)$ define
+\[
+ J_i=\frac{H_0 r_i}{c}=\int_0^{a_i}\!\frac{\dd a}{a^2 E_{\rm early}(1/a-1)\sqrt{3(1+680a)}}.
+\]
+Solve $J_d=1/A$ and $J_*/I_{\rm early}(z_*)=\theta_*$ for $K,y_c$. For the Pantheon+ example we obtain
+\[
+ \boxed{K=0.15711,\qquad z_c=2.9967,\qquad D_M(z_*)/r_d=94.32.}
+\]
+
+The two conditions exhaust the two adjustable parameters. This is a calibration conditional on the imported epochs and sound speed. It supplies no test of recombination, perturbation growth or the microwave spectrum. Varying $y_{\rm eq}$ from 3000 to 3800 shifts $z_c$ from 2.46 to 3.46.
+
+A comoving source has a velocity shift $\Delta v\simeq cH_0\Delta t[1-E(z)/(1+z)]$ \cite{loeb}. We use ten Julian years and fix $H_0=67.66$ km/s/Mpc for both models. Shifts scale linearly with this choice. The BAO ratios require no separate choice of $H_0$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.97\linewidth]{forecast.pdf}
+\caption{DESI plus Pantheon+ central fits. Shading begins beyond the highest fitted redshift. The two rotation curves coincide below the transition. The high-redshift gap shrinks once the rotation speed is calibrated to the two acoustic scales.}
+\end{figure}
+\begin{table}[tbp]
+\centering
+\caption{Central forecasts. The last column uses the early law of Eq.~\eqref{early}. Velocity shifts are in cm/s over a decade.}
+\begin{tabular}{lrrr}\toprule
+Observable & Flat \LCDM & Constant speed & Faster early rotation\\\midrule
+$\Delta v(0.2)$ & $+1.64$ & $+1.32$ & $+1.32$\\
+$\Delta v(2.8)$ & $-2.01$ & $-1.49$ & $-1.49$\\
+$\Delta v(4)$ & $-5.06$ & $-2.96$ & $-4.77$\\
+$D_H(2.8)/r_d$ & 7.118 & 7.381 & 7.381\\
+$D_H(4)/r_d$ & 4.769 & 5.261 & 4.889\\\bottomrule
+\end{tabular}
+\end{table}
+
+With fixed early inputs, the conditional 16th--84th percentile range for $D_H(2.8)/r_d$ is 7.324--7.424. At $z=4$ the drift difference relative to the reference shrinks from 2.10 to 0.30 cm/s per decade. The scope for discrimination thus depends on the clock even at fixed spectrum.
+
+\section{Conclusions}
+The onset bound constrains labeled distance scaling under a constant phase generator. The 15-dimensional minimum additionally requires the fixed-frame matrix in Corollary~\ref{minimal}. Neither determines the physical dimension of the parent from distance observations. Under the adopted clock and light law, the radial test disfavors pure sine powers. More general rotations fit the distance summaries with different extrapolations. Identifying rotation as a physical cause of expansion would require independently specified dynamics for the spectrum, clock and propagation of observable fields.
+
+\section*{Data availability}
+The observational inputs are tabulated in Refs.~\cite{desi,riess18,wang}. The ancillary files include the inputs and scripts for joint fits (\texttt{fit.py}), transfer checks (\texttt{check.py}), early calibration (\texttt{early.py}), uncertainty propagation (\texttt{uncertainty.py}), figures (\texttt{plots.py}) and algebraic and radial tests (\texttt{verify.py}). See \texttt{anc/README.txt} for instructions.
+\section*{Attribution and disclosure}
+Himel Das proposed the motivating hypothesis for this study. The conceptual overlap with Rao \cite{rao} and the mathematical antecedents in Sections 1 and 2 preclude a broad claim of priority. OpenAI's ChatGPT assisted extensively with the literature search, mathematical arguments, code, numerical comparisons, figures and manuscript drafting. 
+\clearpage
+\appendix
+\section{Hankel certificate for Corollary~\ref{minimal}}\label{hankel}
+Set $c_0=(\|e\|\|h\|)^{-1}$ and $H_{jk}=f^{(j+k)}(0)$ for $0\le j,k\le4$. The block Hankel factorization \cite{hokalman} gives
+\[
+ c_0 H\otimes I_3=[B^{(j+k)}(0)]_{j,k=0}^4
+ =\begin{bmatrix}E\T\\ E\T G\\ \vdots\\ E\T G^4\end{bmatrix}
+ \begin{bmatrix}U&GU&\cdots&G^4U\end{bmatrix}.
+\]
+Direct differentiation of Eq.~\eqref{scale} gives $\det H=-1296 b^3(1+b^2)$. Thus the left side has rank 15 for $b>0$, whereas the right side has rank at most $D$. This lower bound holds even without skew symmetry.
+\section{Numerical methods and replication}
+We use bisection in phase and 64-point Gauss--Legendre integration, with an independent adaptive redshift integral for selected distances. We check the projection by explicit orthogonal matrices. The local fits use whitened residuals. The primary search bounds are $0.05\le p\le1.55$, $0\le b\le0.84$, $15\le A\le50$ and $0.05\le\Omega_m\le0.7$. The reported points are interior solutions. Alternative models use local starts. No global optimality is claimed.
+
+For the early-law forecasts we draw 2,048 parameter vectors from the local Gaussian approximation with covariance $(J^{\mathsf T}J)^{-1}$, where $J$ is the residual Jacobian. We solve both calibration equations again per draw at fixed early inputs. About 10\% of transitions occur below 2.8 and none below 2.33. This propagates fit uncertainty within the assumed law. It does not account for selecting the model after seeing the data.
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3.3pt}\setlength{\parskip}{0pt}
+\bibitem{rao} N. S. Rao (2025). \emph{The Cosmic Tesseract Theory: The End Is the Beginning}. ResearchGate preprint. \href{https://www.researchgate.net/publication/391135905_The_Cosmic_Tesseract_Theory_The_End_Is_the_Beginning}{doi:10.13140/RG.2.2.16354.03527}.
+\bibitem{mirage} A. Kehagias and E. Kiritsis (1999). Mirage cosmology. \emph{JHEP} 11, 022. \arx{hep-th/9910174}.
+\bibitem{monjo} R. Monjo (2018). Geometric interpretation of the dark energy from projected hyperconical universes. \emph{Phys. Rev. D} 98, 043508. \arx{1808.09793}.
+\bibitem{sburlan} C. Sburlan (2025). A mathematical note about a FLRW universe embedded in a universe without time. \emph{An. \c St. Univ. Ovidius Constan\c ta} 33(3), 135--144. \href{https://doi.org/10.2478/auom-2025-0032}{doi:10.2478/auom-2025-0032}.
+\bibitem{trentelman} H. L. Trentelman, A. A. Stoorvogel and M. Hautus. \href{https://www.math.rug.nl/~trentelman/psfiles/book_2005.pdf}{\emph{Control Theory for Linear Systems}}, online text dated 15 May 2002, Section 3.3.
+\bibitem{mueller} M. Mueller (2009). Normal form for linear systems with respect to its vector relative degree. \emph{Linear Algebra Appl.} 430, 1292--1312. \href{https://doi.org/10.1016/j.laa.2008.10.014}{doi:10.1016/j.laa.2008.10.014}.
+\bibitem{chain} M. Christandl, N. Datta, A. Ekert and A. J. Landahl (2004). Perfect state transfer in quantum spin networks. \emph{Phys. Rev. Lett.} 92, 187902. \arx{quant-ph/0309131}.
+\bibitem{wong} Y.-C. Wong (1961). Isoclinic $n$-planes in Euclidean $2n$-space, Clifford parallels in elliptic $(2n-1)$-space, and the Hurwitz matrix equations. \emph{Mem. Amer. Math. Soc.} 41.
+\bibitem{wolf} J. A. Wolf (1963). \href{https://math.berkeley.edu/~jawolf/publications.pdf/paper_014.pdf}{Geodesic spheres in Grassmann manifolds}. \emph{Illinois J. Math.} 7, 425--446.
+\bibitem{kribs} D. W. Kribs, D. Mammarella and R. Pereira (2019). Isoclinic subspaces and quantum error correction. \arx{1912.10100}.
+\bibitem{gilbert} E. G. Gilbert (1963). \href{https://doi.org/10.1137/0301009}{Controllability and observability in multivariable control systems}. J. Soc. Indust. Appl. Math. Ser. A Control 1, 128--151.
+\bibitem{mit} MIT OpenCourseWare (2010). \href{https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/e624b0ae8127c136f31f4bc1daed1424_MIT16_30F10_lec08.pdf}{16.30 Feedback Control Systems, Topic 8, System zeros and transfer function matrices}.
+\bibitem{wetterich} C. Wetterich (2013). A universe without expansion. \arx{1303.6878}.
+\bibitem{eisenstein} D. J. Eisenstein and W. Hu (1998). Baryonic features in the matter transfer function. \emph{Astrophys. J.} 496, 605. \arx{astro-ph/9709112}.
+\bibitem{hogg} D. W. Hogg (1999). Distance measures in cosmology. \arx{astro-ph/9905116}.
+\bibitem{loeb} A. Loeb (1998). Direct measurement of cosmological parameters from the cosmic deceleration of extragalactic objects. \arx{astro-ph/9802122}.
+\bibitem{desi} DESI Collaboration, M. Abdul-Karim et al. (2025). DESI DR2 results. II. Measurements of baryon acoustic oscillations and cosmological constraints. \emph{Phys. Rev. D} 112, 083515, Table IV. \arx{2503.14738v3}.
+\bibitem{planck} Planck Collaboration (2020). Planck 2018 results. VI. Cosmological parameters. \emph{Astron. Astrophys.} 641, A6. \arx{1807.06209}.
+\bibitem{riess18} A. G. Riess et al. Type Ia supernova distances at $z>1.5$ from the Hubble Space Telescope Multi-Cycle Treasury Programs: The early expansion rate. Table 6 of the 2017 preprint, \arx{1710.00844}.
+\bibitem{wang} Z. Wang and Y. Wang (2026). Lossless compression of cosmological information from Type Ia supernova distance measurements. Appendix B, Tables 5--8. Preprint, \arx{2605.19188v1}.
+\bibitem{hokalman} B. L. Ho and R. E. Kalman (1966). \href{https://doi.org/10.1524/auto.1966.14.112.545}{Effective construction of linear state-variable models from input/output functions}. Regelungstechnik 14, 545--548.
+\end{thebibliography}
+\endgroup
+\end{document}

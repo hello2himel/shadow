@@ -1,0 +1,11 @@
+build/
+.venv/
+__pycache__/
+*.pyc
+*.npz
+*.npy
+*.aux
+*.out
+paper/*.log
+paper/main.pdf
+.DS_Store
